@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard — KEYFLOW</title>
+  <meta name="description" content="Public Top 10 KEYFLOW typing speed leaderboard ranked by personal best WPM.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238B5CF6'/%3E%3Cpath d='M8 12h16M8 16h10M8 20h13' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='20' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <a href="index.html" class="brand-section brand-link" aria-label="KEYFLOW Home">
+        <div class="logo-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+            <path d="M12 12v9"></path>
+            <path d="m8 17 4 4 4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-name">KEY<span>FLOW</span></div>
+          <p class="brand-tagline">Type faster. Find your flow.</p>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Test</a>
+        <a href="leaderboard.html" class="nav-link active" aria-current="page">Leaderboard</a>
+        <a href="history.html" class="nav-link">My History</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="action-btn" id="themeToggleBtn" title="Theme: Light (switch to dark)" aria-label="Switch theme" aria-pressed="false">
+          <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div class="auth-header-slot" id="authHeaderSlot">
+          <a href="login.html" class="auth-btn-ghost">Log In</a>
+          <a href="signup.html" class="auth-btn-primary">Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Public Leaderboard</h1>
+          <p class="page-subtitle">Top 10 KeyFlow typists ranked by their personal best WPM.</p>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn-secondary" id="refreshLeaderboardBtn">Refresh</button>
+          <a href="index.html" class="btn-primary">Beat the Record</a>
+        </div>
+      </div>
+
+      <div class="form-alert" id="leaderboardAlert" role="alert" style="margin-bottom: 1rem;"></div>
+
+      <section class="data-card" aria-label="Top 10 Leaderboard">
+        <div class="data-card-header">
+          <span class="data-card-title">Top 10 Fastest Typists</span>
+          <span class="data-card-count" id="leaderboardCount">Loading...</span>
+        </div>
+
+        <div class="leaderboard-rows" id="leaderboardRows">
+          <div class="empty-state-box">
+            <p class="empty-state-desc">Loading leaderboard...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-quote">
+        “Optimal experience is something that we make happen.” — Mihaly Csikszentmihalyi
+      </div>
+      <div class="footer-links">
+        <span>KEYFLOW</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js?v=2"></script>
+  <script src="js/auth-ui.js?v=2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const rowsContainer = document.getElementById('leaderboardRows');
+      const countLabel = document.getElementById('leaderboardCount');
+      const alertEl = document.getElementById('leaderboardAlert');
+      const refreshBtn = document.getElementById('refreshLeaderboardBtn');
+
+      let signedInUsername = null;
+
+      function showAlert(message) {
+        alertEl.className = 'form-alert show error';
+        alertEl.textContent = message;
+      }
+
+      function clearAlert() {
+        alertEl.className = 'form-alert';
+        alertEl.textContent = '';
+      }
+
+      function renderLeaderboard(entries) {
+        const esc = window.KeyflowAuthUI.escapeHtml;
+
+        if (!entries || entries.length === 0) {
+          countLabel.textContent = '0 ranked';
+          rowsContainer.innerHTML = `
+            <div class="empty-state-box">
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <h2 class="empty-state-title">No scores on the board yet</h2>
+              <p class="empty-state-desc">Sign up and complete a typing test to claim the #1 spot on the public leaderboard.</p>
+              <div class="empty-state-actions">
+                <a href="index.html" class="btn-primary">Take a Typing Test</a>
+                <a href="signup.html" class="btn-secondary">Sign Up</a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        countLabel.textContent = entries.length === 1 ? 'Top 1' : `Top ${entries.length}`;
+
+        rowsContainer.innerHTML = entries
+          .map((entry) => {
+            const rankClass =
+              entry.rank === 1 ? ' rank-1' : entry.rank === 2 ? ' rank-2' : entry.rank === 3 ? ' rank-3' : '';
+            const isMe =
+              signedInUsername &&
+              entry.username.toLowerCase() === signedInUsername.toLowerCase();
+
+            return `
+              <div class="leaderboard-row${isMe ? ' is-current-user' : ''}">
+                <div>
+                  <span class="rank-badge${rankClass}">#${entry.rank}</span>
+                </div>
+                <div class="leaderboard-user-cell">
+                  <span class="leaderboard-username">${esc(entry.username)}</span>
+                  ${isMe ? '<span class="you-badge">You</span>' : ''}
+                </div>
+                <div class="leaderboard-score-cell">
+                  <span class="leaderboard-wpm">${entry.bestWpm}</span>
+                  <span class="leaderboard-wpm-unit">Best WPM</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      async function loadLeaderboard() {
+        clearAlert();
+        countLabel.textContent = 'Loading...';
+
+        if (!window.KeyflowSupabase) {
+          showAlert('Supabase client failed to load.');
+          return;
+        }
+
+        const profileState = await window.KeyflowSupabase.getCurrentProfile();
+        signedInUsername = profileState && profileState.user ? profileState.username : null;
+
+        const res = await window.KeyflowSupabase.getLeaderboard();
+        if (!res.ok) {
+          showAlert(res.error || 'Could not load leaderboard right now.');
+          renderLeaderboard([]);
+          return;
+        }
+
+        renderLeaderboard(res.entries);
+      }
+
+      refreshBtn.addEventListener('click', () => {
+        loadLeaderboard();
+      });
+
+      window.addEventListener('keyflow:auth-changed', (e) => {
+        const detail = e.detail || {};
+        signedInUsername = detail.user ? detail.username : null;
+        loadLeaderboard();
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadLeaderboard);
+      } else {
+        loadLeaderboard();
+      }
+    })();
+  </script>
+</body>
+</html>

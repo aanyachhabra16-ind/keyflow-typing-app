@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — KEYFLOW</title>
+  <meta name="description" content="Create your free KEYFLOW account to save typing tests, track progress, and join the global leaderboard.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238B5CF6'/%3E%3Cpath d='M8 12h16M8 16h10M8 20h13' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='20' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <a href="index.html" class="brand-section brand-link" aria-label="KEYFLOW Home">
+        <div class="logo-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+            <path d="M12 12v9"></path>
+            <path d="m8 17 4 4 4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-name">KEY<span>FLOW</span></div>
+          <p class="brand-tagline">Type faster. Find your flow.</p>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Test</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="history.html" class="nav-link">My History</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="action-btn" id="themeToggleBtn" title="Theme: Light (switch to dark)" aria-label="Switch theme" aria-pressed="false">
+          <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div class="auth-header-slot" id="authHeaderSlot">
+          <a href="login.html" class="auth-btn-ghost">Log In</a>
+          <a href="signup.html" class="auth-btn-primary active">Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Sign Up Card -->
+    <main class="auth-main">
+      <section class="auth-card" aria-labelledby="signupTitle">
+        <div class="auth-card-header">
+          <div class="auth-badge">Free Account</div>
+          <h1 class="auth-title" id="signupTitle">Create your KeyFlow account</h1>
+          <p class="auth-subtitle">Save every typing test automatically and compete on the Top 10 leaderboard.</p>
+        </div>
+
+        <div class="form-alert" id="signupAlert" role="alert"></div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="usernameInput">
+              <span>Username</span>
+              <span class="form-hint">Public on leaderboard</span>
+            </label>
+            <input
+              type="text"
+              id="usernameInput"
+              name="username"
+              class="form-input"
+              placeholder="e.g. swift_typist"
+              autocomplete="username"
+              minlength="3"
+              maxlength="24"
+              required
+            >
+            <span class="form-hint">3–24 characters: letters, numbers, underscores, or hyphens.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="emailInput">
+              <span>Email</span>
+              <span class="form-hint">Never shown publicly</span>
+            </label>
+            <input
+              type="email"
+              id="emailInput"
+              name="email"
+              class="form-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="passwordInput">
+              <span>Password</span>
+              <span class="form-hint">At least 6 characters</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="passwordInput"
+                name="password"
+                class="form-input has-toggle"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              >
+              <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="password-strength" aria-hidden="true">
+              <div class="strength-bars" id="strengthBars">
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+              </div>
+              <span class="strength-label" id="strengthLabel"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary auth-submit-btn" id="signupSubmitBtn">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer-switch">
+          Already have an account? <a href="login.html">Log in</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-quote">
+        “Optimal experience is something that we make happen.” — Mihaly Csikszentmihalyi
+      </div>
+      <div class="footer-links">
+        <span>KEYFLOW</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js?v=2"></script>
+  <script src="js/auth-ui.js?v=2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const form = document.getElementById('signupForm');
+      const usernameInput = document.getElementById('usernameInput');
+      const emailInput = document.getElementById('emailInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const submitBtn = document.getElementById('signupSubmitBtn');
+      const alertBox = document.getElementById('signupAlert');
+      const strengthBars = document.querySelectorAll('#strengthBars .strength-bar');
+      const strengthLabel = document.getElementById('strengthLabel');
+
+      function showAlert(type, message) {
+        alertBox.className = `form-alert show ${type}`;
+        alertBox.textContent = message;
+      }
+
+      function clearAlert() {
+        alertBox.className = 'form-alert';
+        alertBox.textContent = '';
+      }
+
+      function updatePasswordStrength(pw) {
+        let score = 0;
+        if (pw.length >= 6) score++;
+        if (pw.length >= 10) score++;
+        if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+        if (/[0-9]/.test(pw) || /[^a-zA-Z0-9]/.test(pw)) score++;
+
+        const levels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+        const classes = ['', 'weak', 'fair', 'good', 'strong'];
+
+        strengthBars.forEach((bar, idx) => {
+          bar.className = 'strength-bar';
+          if (pw.length > 0 && idx < score) {
+            bar.classList.add(classes[score]);
+          }
+        });
+        strengthLabel.textContent = pw.length > 0 ? levels[score] : '';
+      }
+
+      passwordInput.addEventListener('input', () => {
+        updatePasswordStrength(passwordInput.value);
+      });
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      // Check if user is already signed in
+      window.addEventListener('keyflow:auth-changed', (e) => {
+        const detail = e.detail || {};
+        if (detail.user) {
+          showAlert('success', `You are signed in as @${detail.username || 'Typist'}. You can head straight to the typing test!`);
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAlert();
+
+        const username = usernameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating account...';
+
+        const res = await window.KeyflowSupabase.signUp({ username, email, password });
+
+        if (!res.ok) {
+          showAlert('error', res.error || 'Could not create account. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create Account';
+          return;
+        }
+
+        if (res.needsEmailConfirmation) {
+          showAlert(
+            'success',
+            'Account created! Please check your email inbox for a verification link, then log in.'
+          );
+          form.reset();
+          updatePasswordStrength('');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create Account';
+          return;
+        }
+
+        try {
+          sessionStorage.setItem('keyflow_flash_toast', `Welcome to KeyFlow, @${username}!`);
+        } catch (_err) {}
+
+        window.location.href = 'index.html';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -86,6 +86,7 @@
     pbBanner: document.getElementById('pbBanner'),
     chartSvg: document.getElementById('chartSvg'),
     chartPeak: document.getElementById('chartPeak'),
+    cloudSaveStatus: document.getElementById('cloudSaveStatus'),
     
     // Stats Modal
     statsModal: document.getElementById('statsModal'),
@@ -429,6 +430,53 @@
 
     // Show Results Screen
     showResultsModal(finalMetrics, recordResult);
+
+    // Automatically save completed typing test to Supabase when logged in
+    syncCompletedTestToCloud(finalMetrics, state.mode);
+  }
+
+  async function syncCompletedTestToCloud(finalMetrics, mode) {
+    const statusEl = elements.cloudSaveStatus;
+    if (!window.KeyflowSupabase || !window.KeyflowSupabase.saveTypingTest) {
+      if (statusEl) statusEl.className = 'cloud-save-status';
+      return;
+    }
+
+    if (statusEl) {
+      statusEl.className = 'cloud-save-status visible saving';
+      statusEl.textContent = 'Syncing score...';
+    }
+
+    const res = await window.KeyflowSupabase.saveTypingTest({
+      wpm: finalMetrics.netWpm,
+      accuracy: finalMetrics.accuracy,
+      mode
+    });
+
+    if (!statusEl) return;
+
+    if (res.ok) {
+      statusEl.className = 'cloud-save-status visible saved';
+      statusEl.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Saved to your cloud history</span>
+        <a href="history.html">View History →</a>
+      `;
+    } else if (res.skipped && res.reason === 'not_authenticated') {
+      statusEl.className = 'cloud-save-status visible guest';
+      statusEl.innerHTML = `
+        <span>Saved locally.</span>
+        <a href="login.html">Log in</a>
+        <span>or</span>
+        <a href="signup.html">Sign up</a>
+        <span>to save to History &amp; Leaderboard.</span>
+      `;
+    } else {
+      statusEl.className = 'cloud-save-status visible error';
+      statusEl.textContent = `Could not sync to cloud: ${res.error || 'Unknown error'}`;
+    }
   }
 
   // ========================================================================
