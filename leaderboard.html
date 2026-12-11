@@ -6,20 +6,27 @@
   <title>Leaderboard — KEYFLOW</title>
   <meta name="description" content="Public Top 10 KEYFLOW typing speed leaderboard ranked by personal best WPM.">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238B5CF6'/%3E%3Cpath d='M8 12h16M8 16h10M8 20h13' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='20' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='100%25' stop-color='%23818CF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M8 12h16M8 16h10M8 20h13' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='20' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('keyflow_theme') || 'light');
+      } catch (_e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <div class="app-container">
-    <!-- Header -->
+    <!-- Floating Glass Header -->
     <header class="header">
-      <a href="index.html" class="brand-section brand-link" aria-label="KEYFLOW Home">
+      <a href="app.html" class="brand-section brand-link" aria-label="KEYFLOW Typing Test">
         <div class="logo-symbol" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
@@ -34,7 +41,7 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html" class="nav-link">Test</a>
+        <a href="app.html" class="nav-link">Test</a>
         <a href="leaderboard.html" class="nav-link active" aria-current="page">Leaderboard</a>
         <a href="history.html" class="nav-link">My History</a>
       </nav>
@@ -64,24 +71,49 @@
       </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Main Leaderboard Content -->
     <main class="page-main">
       <div class="page-header">
         <div>
+          <div class="page-eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+            <span>Global Rankings</span>
+          </div>
           <h1 class="page-title">Public Leaderboard</h1>
           <p class="page-subtitle">Top 10 KeyFlow typists ranked by their personal best WPM.</p>
         </div>
         <div class="page-header-actions">
-          <button type="button" class="btn-secondary" id="refreshLeaderboardBtn">Refresh</button>
-          <a href="index.html" class="btn-primary">Beat the Record</a>
+          <button type="button" class="btn-secondary" id="refreshLeaderboardBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            <span>Refresh</span>
+          </button>
+          <a href="app.html" class="btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Beat the Record</span>
+          </a>
         </div>
       </div>
 
-      <div class="form-alert" id="leaderboardAlert" role="alert" style="margin-bottom: 1rem;"></div>
+      <div class="form-alert" id="leaderboardAlert" role="alert"></div>
 
-      <section class="data-card" aria-label="Top 10 Leaderboard">
+      <!-- Top 3 Podium Showcase (Gold / Silver / Bronze) -->
+      <section class="leaderboard-podium" id="leaderboardPodium" aria-label="Top 3 Fastest Typists"></section>
+
+      <!-- Ranked List Card (#4–#10, or Loading / Empty State) -->
+      <section class="data-card" id="leaderboardCard" aria-label="Top 10 Leaderboard">
         <div class="data-card-header">
-          <span class="data-card-title">Top 10 Fastest Typists</span>
+          <span class="data-card-title" id="leaderboardCardTitle">Top 10 Fastest Typists</span>
           <span class="data-card-count" id="leaderboardCount">Loading...</span>
         </div>
 
@@ -106,7 +138,7 @@
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
     <span id="toastText">Action completed</span>
@@ -114,12 +146,15 @@
 
   <script src="js/storage.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-client.js?v=2"></script>
-  <script src="js/auth-ui.js?v=2"></script>
+  <script src="js/supabase-client.js?v=4"></script>
+  <script src="js/auth-ui.js?v=4"></script>
   <script>
     (function () {
       'use strict';
 
+      const podiumContainer = document.getElementById('leaderboardPodium');
+      const cardContainer = document.getElementById('leaderboardCard');
+      const cardTitle = document.getElementById('leaderboardCardTitle');
       const rowsContainer = document.getElementById('leaderboardRows');
       const countLabel = document.getElementById('leaderboardCount');
       const alertEl = document.getElementById('leaderboardAlert');
@@ -137,22 +172,52 @@
         alertEl.textContent = '';
       }
 
+      function getMedalSvg(rank) {
+        if (rank === 1) {
+          return `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        `;
+      }
+
+      function getRankTitle(rank) {
+        if (rank === 1) return '1st Place · Gold';
+        if (rank === 2) return '2nd Place · Silver';
+        return '3rd Place · Bronze';
+      }
+
       function renderLeaderboard(entries) {
         const esc = window.KeyflowAuthUI.escapeHtml;
 
         if (!entries || entries.length === 0) {
+          podiumContainer.innerHTML = '';
+          cardContainer.style.display = 'block';
+          cardTitle.textContent = 'Top 10 Fastest Typists';
           countLabel.textContent = '0 ranked';
           rowsContainer.innerHTML = `
             <div class="empty-state-box">
               <div class="empty-state-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
               </div>
               <h2 class="empty-state-title">No scores on the board yet</h2>
               <p class="empty-state-desc">Sign up and complete a typing test to claim the #1 spot on the public leaderboard.</p>
               <div class="empty-state-actions">
-                <a href="index.html" class="btn-primary">Take a Typing Test</a>
+                <a href="app.html" class="btn-primary">Take a Typing Test</a>
                 <a href="signup.html" class="btn-secondary">Sign Up</a>
               </div>
             </div>
@@ -160,22 +225,57 @@
           return;
         }
 
-        countLabel.textContent = entries.length === 1 ? 'Top 1' : `Top ${entries.length}`;
+        const topThree = entries.slice(0, 3);
+        const rest = entries.slice(3);
 
-        rowsContainer.innerHTML = entries
+        // Render Top 3 Podium Cards
+        podiumContainer.innerHTML = topThree
           .map((entry) => {
-            const rankClass =
-              entry.rank === 1 ? ' rank-1' : entry.rank === 2 ? ' rank-2' : entry.rank === 3 ? ' rank-3' : '';
             const isMe =
               signedInUsername &&
               entry.username.toLowerCase() === signedInUsername.toLowerCase();
 
             return `
+              <article class="podium-card podium-${entry.rank}${isMe ? ' is-current-user' : ''}">
+                <div class="podium-medal" aria-hidden="true">${getMedalSvg(entry.rank)}</div>
+                <div class="podium-rank-label">${getRankTitle(entry.rank)}</div>
+                <div class="podium-username-row">
+                  <span class="podium-username">${esc(entry.username)}</span>
+                  ${isMe ? '<span class="you-badge">You</span>' : ''}
+                </div>
+                <div class="podium-wpm-wrap">
+                  <span class="podium-wpm">${entry.bestWpm}</span>
+                  <span class="podium-wpm-unit">Best WPM</span>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Render Full Rankings Card (Ranks 4–10 if more than 3, or full summary table)
+        if (rest.length === 0) {
+          cardContainer.style.display = 'none';
+          return;
+        }
+
+        cardContainer.style.display = 'block';
+        cardTitle.textContent = 'Top 10 Contenders';
+        countLabel.textContent = `Top ${entries.length}`;
+
+        rowsContainer.innerHTML = rest
+          .map((entry) => {
+            const isMe =
+              signedInUsername &&
+              entry.username.toLowerCase() === signedInUsername.toLowerCase();
+            const initial = entry.username ? entry.username.charAt(0).toUpperCase() : '?';
+
+            return `
               <div class="leaderboard-row${isMe ? ' is-current-user' : ''}">
                 <div>
-                  <span class="rank-badge${rankClass}">#${entry.rank}</span>
+                  <span class="rank-badge">#${entry.rank}</span>
                 </div>
                 <div class="leaderboard-user-cell">
+                  <span class="leaderboard-avatar" aria-hidden="true">${esc(initial)}</span>
                   <span class="leaderboard-username">${esc(entry.username)}</span>
                   ${isMe ? '<span class="you-badge">You</span>' : ''}
                 </div>

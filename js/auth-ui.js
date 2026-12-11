@@ -98,9 +98,10 @@
           logoutBtn.textContent = 'Signing out...';
           const res = await window.KeyflowSupabase.signOut();
           if (res.ok) {
-            showToast('Logged out successfully');
-            renderAuthHeader({ user: null });
-            window.dispatchEvent(new CustomEvent('keyflow:auth-changed', { detail: { user: null, username: null } }));
+            try {
+              sessionStorage.setItem('keyflow_flash_toast', 'Logged out successfully');
+            } catch (_e) {}
+            window.location.href = 'index.html';
           } else {
             logoutBtn.disabled = false;
             logoutBtn.textContent = 'Log Out';

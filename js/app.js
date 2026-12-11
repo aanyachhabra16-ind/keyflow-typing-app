@@ -887,12 +887,12 @@
   }
 
   function getPerformanceTier(wpm, accuracy) {
-    if (wpm >= 100) return { badge: '⚡ Flow Deity', message: 'Extraordinary speed and godlike precision!' };
-    if (wpm >= 85) return { badge: '🚀 Grandmaster', message: 'Blistering pace! Your fingers barely touch the ground.' };
-    if (wpm >= 65) return { badge: '✨ Flow Master', message: 'Effortless rhythm. You are truly in the zone.' };
-    if (wpm >= 45) return { badge: '🎯 Swift Scribe', message: 'Solid velocity with consistent control. Great job!' };
-    if (wpm >= 30) return { badge: '🌱 Steady Typist', message: 'A steady stream of keystrokes. Keep building your flow.' };
-    return { badge: '🌊 Finding Flow', message: 'Smoothness precedes speed. Focus on rhythm and posture!' };
+    if (wpm >= 100) return { badge: 'Flow Deity', message: 'Extraordinary speed and remarkable precision.' };
+    if (wpm >= 85) return { badge: 'Grandmaster', message: 'Blistering pace with effortless command.' };
+    if (wpm >= 65) return { badge: 'Flow Master', message: 'Effortless rhythm. You are truly in the zone.' };
+    if (wpm >= 45) return { badge: 'Swift Scribe', message: 'Solid velocity with consistent control.' };
+    if (wpm >= 30) return { badge: 'Steady Typist', message: 'A smooth stream of keystrokes. Keep building flow.' };
+    return { badge: 'Finding Flow', message: 'Smoothness precedes speed. Focus on rhythm and posture.' };
   }
 
   // Smooth Count-Up Animation for Hero WPM
@@ -958,15 +958,21 @@
 
     elements.chartSvg.innerHTML = `
       <defs>
+        <linearGradient id="chartStrokeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7C3AED"/>
+          <stop offset="55%" stop-color="#6366F1"/>
+          <stop offset="100%" stop-color="#EC4899"/>
+        </linearGradient>
         <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="var(--accent-lavender)" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="var(--accent-lavender)" stop-opacity="0.0"/>
+          <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.30"/>
+          <stop offset="65%" stop-color="#818CF8" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#EC4899" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
       <path d="${areaD}" fill="url(#chartGradient)" />
-      <path d="${pathD}" fill="none" stroke="var(--accent-lavender)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${pathD}" fill="none" stroke="url(#chartStrokeGradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       ${points.map((p, idx) => idx === 0 || idx === points.length - 1 ? 
-        `<circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--accent-lavender)" stroke="var(--bg-card-solid)" stroke-width="2"/>` : ''
+        `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--accent-lavender)" stroke="var(--bg-card-solid)" stroke-width="2.2"/>` : ''
       ).join('')}
     `;
   }

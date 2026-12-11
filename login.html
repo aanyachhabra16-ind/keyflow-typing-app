@@ -4,22 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log In — KEYFLOW</title>
-  <meta name="description" content="Log in to your KEYFLOW account to sync typing speed tests and view your history.">
+  <meta name="description" content="Log in to your KEYFLOW account to sync typing speed tests, track history, and compete on the leaderboard.">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238B5CF6'/%3E%3Cpath d='M8 12h16M8 16h10M8 20h13' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='20' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='100%25' stop-color='%23818CF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M8 12h16M8 16h10M8 20h13' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='20' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('keyflow_theme') || 'light');
+      } catch (_e) {}
+    })();
+  </script>
 </head>
-<body>
+<body class="auth-page">
   <div class="ambient-glow" aria-hidden="true"></div>
 
-  <div class="app-container">
-    <!-- Header -->
-    <header class="header">
-      <a href="index.html" class="brand-section brand-link" aria-label="KEYFLOW Home">
+  <div class="auth-shell">
+    <!-- Minimal Standalone Auth Topbar (No App Navigation Bar) -->
+    <header class="auth-topbar">
+      <a href="index.html" class="brand-section brand-link" aria-label="Back to KeyFlow Welcome">
         <div class="logo-symbol" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
@@ -29,17 +36,19 @@
         </div>
         <div class="brand-meta">
           <div class="brand-name">KEY<span>FLOW</span></div>
-          <p class="brand-tagline">Type faster. Find your flow.</p>
+          <p class="brand-tagline">Precision Typing Studio</p>
         </div>
       </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html" class="nav-link">Test</a>
-        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
-        <a href="history.html" class="nav-link">My History</a>
-      </nav>
+      <div class="auth-topbar-actions">
+        <a href="index.html" class="auth-back-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </a>
 
-      <div class="header-actions">
         <button class="action-btn" id="themeToggleBtn" title="Theme: Light (switch to dark)" aria-label="Switch theme" aria-pressed="false">
           <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
@@ -56,17 +65,17 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-
-        <div class="auth-header-slot" id="authHeaderSlot">
-          <a href="login.html" class="auth-btn-ghost active">Log In</a>
-          <a href="signup.html" class="auth-btn-primary">Sign Up</a>
-        </div>
       </div>
     </header>
 
-    <!-- Main Login Card -->
+    <!-- Main Frosted-Glass Login Card -->
     <main class="auth-main">
       <section class="auth-card" aria-labelledby="loginTitle">
+        <div class="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+          <a href="login.html" class="auth-mode-tab active" aria-current="page">Log In</a>
+          <a href="signup.html" class="auth-mode-tab">Sign Up</a>
+        </div>
+
         <div class="auth-card-header">
           <div class="auth-badge">Welcome Back</div>
           <h1 class="auth-title" id="loginTitle">Log in to KeyFlow</h1>
@@ -78,17 +87,27 @@
         <form class="auth-form" id="loginForm" novalidate>
           <div class="form-group">
             <label class="form-label" for="emailInput">
-              <span>Email</span>
+              <span>Email Address</span>
             </label>
-            <input
-              type="email"
-              id="emailInput"
-              name="email"
-              class="form-input"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required
-            >
+            <div class="input-wrapper">
+              <span class="input-leading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="emailInput"
+                name="email"
+                class="form-input has-icon"
+                placeholder="you@example.com"
+                autocomplete="email"
+                aria-describedby="emailError"
+                required
+              >
+            </div>
+            <span class="field-error-msg" id="emailError" role="alert"></span>
           </div>
 
           <div class="form-group">
@@ -96,49 +115,59 @@
               <span>Password</span>
             </label>
             <div class="input-wrapper">
+              <span class="input-leading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
               <input
                 type="password"
                 id="passwordInput"
                 name="password"
-                class="form-input has-toggle"
+                class="form-input has-icon has-toggle"
                 placeholder="Enter your password"
                 autocomplete="current-password"
+                aria-describedby="passwordError"
                 required
               >
-              <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="Show password">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button type="button" class="password-toggle-btn" id="togglePasswordBtn" aria-label="Show password" aria-pressed="false">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
+                <svg class="eye-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
               </button>
             </div>
+            <span class="field-error-msg" id="passwordError" role="alert"></span>
           </div>
 
           <button type="submit" class="btn-primary auth-submit-btn" id="loginSubmitBtn">
-            Log In
+            <span>Log In</span>
           </button>
         </form>
 
         <div class="auth-footer-switch">
-          Don't have an account yet? <a href="signup.html">Create one free</a>
+          Don't have an account yet? <a href="signup.html">Sign up</a>
+          <div class="auth-guest-alt">
+            Or <a href="app.html">Continue as Guest</a>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="app-footer">
-      <div class="footer-quote">
-        “Optimal experience is something that we make happen.” — Mihaly Csikszentmihalyi
-      </div>
-      <div class="footer-links">
-        <span>KEYFLOW</span>
-      </div>
+    <footer class="auth-page-footer">
+      <span>“Optimal experience is something that we make happen.”</span>
+      <span>KEYFLOW</span>
     </footer>
   </div>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
     <span id="toastText">Action completed</span>
@@ -146,8 +175,8 @@
 
   <script src="js/storage.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-client.js?v=2"></script>
-  <script src="js/auth-ui.js?v=2"></script>
+  <script src="js/supabase-client.js?v=4"></script>
+  <script src="js/auth-ui.js?v=4"></script>
   <script>
     (function () {
       'use strict';
@@ -155,6 +184,8 @@
       const form = document.getElementById('loginForm');
       const emailInput = document.getElementById('emailInput');
       const passwordInput = document.getElementById('passwordInput');
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
       const submitBtn = document.getElementById('loginSubmitBtn');
       const alertBox = document.getElementById('loginAlert');
@@ -169,29 +200,85 @@
         alertBox.textContent = '';
       }
 
+      function setFieldError(input, errorEl, message) {
+        if (message) {
+          input.classList.add('input-invalid');
+          input.setAttribute('aria-invalid', 'true');
+          errorEl.textContent = message;
+          errorEl.classList.add('visible');
+        } else {
+          input.classList.remove('input-invalid');
+          input.removeAttribute('aria-invalid');
+          errorEl.textContent = '';
+          errorEl.classList.remove('visible');
+        }
+      }
+
+      function validateEmailField() {
+        const val = emailInput.value.trim();
+        if (!val) {
+          setFieldError(emailInput, emailError, 'Please enter your email address.');
+          return false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+          return false;
+        }
+        setFieldError(emailInput, emailError, '');
+        return true;
+      }
+
+      function validatePasswordField() {
+        if (!passwordInput.value) {
+          setFieldError(passwordInput, passwordError, 'Please enter your password.');
+          return false;
+        }
+        setFieldError(passwordInput, passwordError, '');
+        return true;
+      }
+
+      emailInput.addEventListener('blur', validateEmailField);
+      emailInput.addEventListener('input', () => {
+        if (emailInput.classList.contains('input-invalid')) validateEmailField();
+      });
+
+      passwordInput.addEventListener('blur', validatePasswordField);
+      passwordInput.addEventListener('input', () => {
+        if (passwordInput.classList.contains('input-invalid')) validatePasswordField();
+      });
+
       function getRedirectTarget() {
         const params = new URLSearchParams(window.location.search);
         const next = params.get('next');
-        const allowed = ['index.html', 'history.html', 'leaderboard.html'];
-        return allowed.includes(next) ? next : 'index.html';
+        const allowed = ['app.html', 'history.html', 'leaderboard.html'];
+        return allowed.includes(next) ? next : 'app.html';
       }
 
       togglePasswordBtn.addEventListener('click', () => {
         const isHidden = passwordInput.type === 'password';
         passwordInput.type = isHidden ? 'text' : 'password';
         togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
       });
 
       window.addEventListener('keyflow:auth-changed', (e) => {
         const detail = e.detail || {};
         if (detail.user) {
-          showAlert('success', `You are already logged in as @${detail.username || 'Typist'}.`);
+          window.location.replace(getRedirectTarget());
         }
       });
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         clearAlert();
+
+        const okEmail = validateEmailField();
+        const okPass = validatePasswordField();
+        if (!okEmail || !okPass) {
+          if (!okEmail) emailInput.focus();
+          else passwordInput.focus();
+          return;
+        }
 
         const email = emailInput.value.trim();
         const password = passwordInput.value;
